@@ -68,6 +68,7 @@ interface CompanyDetails {
   name: string;
   website: string;
   gst: string;
+  msme: string;
   address: string;
   phone: string;
   email: string;
@@ -85,8 +86,9 @@ const fallbackCompanyDetails: CompanyDetails = {
   name: 'Travel4life Global',
   website: 'travel4life.net',
   gst: '07AIGPK7468L1ZN',
-  address: 'D36, R.K. Puram, Sector-6, Delhi 110022',
-  phone: '+91-9511446642',
+  msme: 'UDYAM-DIc02-0106969',
+  address: '316 Basement, near by DAV PUBLIC SCHOOL, Gagan Vihar, Krishna Nagar, Delhi, 110051',
+  phone: '+91 98716 21921',
   email: 'info@travel4life.net',
   support: 'travel4lifesales@gmail.com',
   cardUrl: 'https://razorpay.me/@travel4life',
@@ -130,8 +132,9 @@ const parseCompanyDetails = (text: string): CompanyDetails => ({
   name: text.match(/^travel4life global\s*$/im)?.[0]?.trim() || fallbackCompanyDetails.name,
   website: text.match(/^(travel4life\.net)\s*$/im)?.[1] || fallbackCompanyDetails.website,
   gst: text.match(/^GST:\s*(.+)$/im)?.[1]?.trim() || fallbackCompanyDetails.gst,
-  address: text.match(/^(D36,.+)$/im)?.[1]?.trim() || fallbackCompanyDetails.address,
-  phone: text.match(/Customer Support Number:\s*(.+)$/im)?.[1]?.trim() || fallbackCompanyDetails.phone,
+  msme: text.match(/^MSME:\s*(.+)$/im)?.[1]?.trim() || fallbackCompanyDetails.msme,
+  address: fallbackCompanyDetails.address,
+  phone: fallbackCompanyDetails.phone,
   email: text.match(/^Email:\s*(.+)$/im)?.[1]?.trim() || fallbackCompanyDetails.email,
   support: text.match(/^Support:\s*(.+)$/im)?.[1]?.trim() || fallbackCompanyDetails.support,
 });
@@ -288,8 +291,9 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = (props) => {
   const buildInvoiceSvg = async () => {
     const text = (value: string) => escapeHtml(value);
     let logoDataUrl = '';
+    let tourImageDataUrl = '';
     try {
-      const logoResponse = await fetch('/logo.png');
+      const logoResponse = await fetch('/logo-no-background.png');
       if (logoResponse.ok) {
         const logoBlob = await logoResponse.blob();
         logoDataUrl = await new Promise<string>((resolve) => {
@@ -300,6 +304,28 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = (props) => {
       }
     } catch {
       logoDataUrl = '';
+    }
+    try {
+      const destinationText = `${tripTitle} ${tripDestination}`.toLowerCase();
+      let tourImagePath = '/optimized/hero-beach.webp';
+      if (destinationText.includes('amster') || destinationText.includes('nether')) {
+        tourImagePath = '/optimized/amster1.webp';
+      } else if (destinationText.includes('europe') || destinationText.includes('paris')) {
+        tourImagePath = '/europa.png';
+      } else if (trip?.images?.[0]?.startsWith('/')) {
+        tourImagePath = trip.images[0];
+      }
+      const tourImageResponse = await fetch(tourImagePath);
+      if (tourImageResponse.ok) {
+        const tourImageBlob = await tourImageResponse.blob();
+        tourImageDataUrl = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+          reader.readAsDataURL(tourImageBlob);
+        });
+      }
+    } catch {
+      tourImageDataUrl = '';
     }
 
     const invoiceData = {
@@ -314,7 +340,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = (props) => {
       customerPayments: customerPayments.map(({ date, amount, mode }) => ({ date, amount: Number(amount), mode })),
     };
 
-    const wrapAddress = (value: string, maxChars = 36) => {
+    const wrapAddress = (value: string, maxChars = 52) => {
       const words = text(value).split(/\s+/);
       const lines: string[] = [];
       let line = '';
@@ -327,64 +353,168 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = (props) => {
         }
       });
       if (line) lines.push(line);
-      return lines.slice(0, 3);
+      return lines.slice(0, 4);
     };
-    const addressLines = wrapAddress(form.address);
-    const planHeight = paymentPlan.length > 0 ? 170 + paymentPlan.length * 56 : 0;
-    const receivedPaymentsHeight = customerPayments.length > 0 ? 170 + customerPayments.length * 48 : 0;
-    const paymentHeight = planHeight + receivedPaymentsHeight;
-    const invoiceHeight = 1980 + paymentHeight;
-    const paymentPlanY = 1080 + receivedPaymentsHeight;
-    const paymentPlanSection = paymentPlan.length > 0
-      ? `<rect x="70" y="${paymentPlanY}" width="1260" height="${paymentHeight}" rx="8" fill="#fafaf9" stroke="#e7e5e4"/><text x="100" y="${paymentPlanY + 48}" class="section">Payment plan</text>${paymentPlan.map(({ name, date, amount }, index) => {
-        const y = paymentPlanY + 96 + index * 56;
-        return `<text x="100" y="${y}" class="body">${text(name)}</text><text x="770" y="${y}" class="body">${text(date)}</text><text x="1300" y="${y}" text-anchor="end" class="body strong">${text(formatMoney(Number(amount), currencySymbol))}</text>`;
-      }).join('')}<line x1="100" y1="${paymentPlanY + 70}" x2="1300" y2="${paymentPlanY + 70}" class="divider"/>`
-      : '';
-    const chargeRows = isPackageInvoice
-      ? [{ label: `Adult travellers × ${totals.adults}`, amount: adultPrice * totals.adults }, ...(totals.children > 0 ? [{ label: `Children × ${totals.children} · age-based pricing`, amount: totals.childSubtotal }] : [])]
-      : [{ label: `Travel package × ${totals.adults}`, amount: adultPrice * totals.adults }];
-    const chargeRowsMarkup = chargeRows.map((row, index) => {
-      const y = 930 + index * 58;
-      return `<text x="100" y="${y}" class="body">${text(row.label)}</text><text x="1300" y="${y}" text-anchor="end" class="body strong">${text(formatMoney(row.amount, currencySymbol))}</text><line x1="100" y1="${y + 24}" x2="1300" y2="${y + 24}" class="divider"/>`;
-    }).join('');
-    const taxY = 930 + chargeRows.length * 58;
-    const taxRowsMarkup = excludeTaxes
-      ? ''
-      : `<text x="100" y="${taxY}" class="body mutedText">GST at 5%</text><text x="1300" y="${taxY}" text-anchor="end" class="body mutedText">${text(formatMoney(totals.gst, currencySymbol))}</text><text x="100" y="${taxY + 48}" class="body mutedText">TCS at 5%</text><text x="1300" y="${taxY + 48}" text-anchor="end" class="body mutedText">${text(formatMoney(totals.tcs, currencySymbol))}</text>`;
+    const customerAddressLines = wrapAddress(form.address);
+    const companyAddressLines = wrapAddress(company.address, 44);
+    const extraRows = customerPayments.length + paymentPlan.length;
+    const extraHeight = extraRows > 0 ? 130 + extraRows * 52 : 0;
+    const invoiceHeight = 2105 + extraHeight;
     const paymentsTotal = customerPayments.reduce((sum, payment) => sum + Number(payment.amount), 0);
     const balanceDue = Math.max(0, totals.total - paymentsTotal);
-    const paymentsSection = customerPayments.length > 0
-      ? `<rect x="70" y="1080" width="1260" height="${receivedPaymentsHeight}" rx="8" fill="#fafaf9" stroke="#e7e5e4"/><text x="100" y="1128" class="section">Payments received</text>${customerPayments.map((payment, index) => {
-          const y = 1176 + index * 48;
-          return `<text x="100" y="${y}" class="body mutedText">${text(payment.date)} · ${text(payment.mode)}</text><text x="1300" y="${y}" text-anchor="end" class="body strong">-${text(formatMoney(Number(payment.amount), currencySymbol))}</text>`;
-        }).join('')}<line x1="100" y1="1150" x2="1300" y2="1150" class="divider"/>`
+    const paymentStatus = paymentsTotal >= totals.total
+      ? 'PAID IN FULL'
+      : paymentsTotal > 0
+        ? 'PART PAYMENT RECEIVED'
+        : 'AWAITING PAYMENT';
+    const displayTripTitle = tripTitle.length > 20
+      ? `${tripTitle.slice(0, 17).trimEnd()}...`
+      : tripTitle;
+    const itemRows = isPackageInvoice
+      ? [
+          { label: displayTripTitle, detail: tripDestination, quantity: totals.adults, amount: adultPrice * totals.adults },
+          ...(totals.children > 0
+            ? [{ label: 'Children travellers', detail: 'Age-based package pricing', quantity: totals.children, amount: totals.childSubtotal }]
+            : []),
+        ]
+      : [{ label: displayTripTitle, detail: tripDestination, quantity: totals.adults, amount: adultPrice * totals.adults }];
+    const itemRowsMarkup = itemRows.map((row, index) => {
+      const y = 1018 + index * 88;
+      const unitPrice = row.quantity > 0 ? row.amount / row.quantity : row.amount;
+      return `<rect x="80" y="${y - 58}" width="1240" height="76" rx="12" fill="${index % 2 === 0 ? '#FFF8F1' : '#FFFFFF'}"/>
+<text x="112" y="${y - 27}" class="itemTitle">${text(row.label)}</text>
+<text x="112" y="${y + 4}" class="itemMeta">${text(row.detail)}</text>
+<text x="900" y="${y - 12}" text-anchor="end" class="body">${text(formatMoney(unitPrice, currencySymbol))}</text>
+<text x="1040" y="${y - 12}" text-anchor="middle" class="body">${row.quantity}</text>
+<text x="1288" y="${y - 12}" text-anchor="end" class="body strong">${text(formatMoney(row.amount, currencySymbol))}</text>`;
+    }).join('');
+    const summaryY = 1018 + itemRows.length * 88;
+    const taxRowsMarkup = excludeTaxes
+      ? ''
+      : `<text x="860" y="${summaryY - 42}" text-anchor="end" class="body muted">Package subtotal</text><text x="1288" y="${summaryY - 42}" text-anchor="end" class="body">${text(formatMoney(totals.subtotal, currencySymbol))}</text>
+<text x="860" y="${summaryY}" text-anchor="end" class="body muted">GST (5%)</text><text x="1288" y="${summaryY}" text-anchor="end" class="body">${text(formatMoney(totals.gst, currencySymbol))}</text>
+<text x="860" y="${summaryY + 42}" text-anchor="end" class="body muted">TCS (5%)</text><text x="1288" y="${summaryY + 42}" text-anchor="end" class="body">${text(formatMoney(totals.tcs, currencySymbol))}</text>`;
+    const totalY = summaryY + (excludeTaxes ? 18 : 92);
+    const secondaryY = 1395;
+    const paymentRows: string[] = [];
+    customerPayments.forEach((payment, index) => {
+      const y = secondaryY + 62 + index * 52;
+      paymentRows.push(`<text x="112" y="${y}" class="body">${text(payment.date)} · ${text(payment.mode)}</text><text x="1288" y="${y}" text-anchor="end" class="body strong">- ${text(formatMoney(Number(payment.amount), currencySymbol))}</text>`);
+    });
+    paymentPlan.forEach((installment, index) => {
+      const y = secondaryY + 62 + (customerPayments.length + index) * 52;
+      paymentRows.push(`<text x="112" y="${y}" class="body">${text(installment.name)}</text><text x="900" y="${y}" text-anchor="middle" class="body muted">${text(installment.date)}</text><text x="1288" y="${y}" text-anchor="end" class="body strong">${text(formatMoney(Number(installment.amount), currencySymbol))}</text>`);
+    });
+    const extraSection = extraRows > 0
+      ? `<rect x="80" y="${secondaryY - 30}" width="1240" height="${110 + extraRows * 52}" rx="18" fill="#FFF8F1"/>
+<text x="112" y="${secondaryY + 18}" class="eyebrow">${customerPayments.length ? 'Payment activity' : 'Payment plan'}</text>
+${paymentRows.join('')} `
       : '';
-    const detailsY = 1080 + paymentHeight;
-    const footerY = 1680 + paymentHeight;
-    const logoMarkup = logoDataUrl ? `<image href="${logoDataUrl}" x="70" y="62" width="150" height="150" preserveAspectRatio="xMidYMid meet"/>` : '';
+    const detailsY = 1395 + extraHeight;
+    const footerY = detailsY + 340;
+    const logoMarkup = logoDataUrl
+      ? `<image href="${logoDataUrl}" x="80" y="62" width="250" height="150" preserveAspectRatio="xMidYMid meet"/>`
+      : `<text x="80" y="125" class="brand">TRAVEL4LIFE</text>`;
 
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="${invoiceHeight}" viewBox="0 0 1400 ${invoiceHeight}">
 <metadata>${text(JSON.stringify(invoiceData))}</metadata>
-<rect width="1400" height="${invoiceHeight}" fill="#ffffff"/>
-<style>text{font-family:Arial,Helvetica,sans-serif;fill:#292524}.company{font-size:24px;font-weight:bold}.body{font-size:24px}.small{font-size:20px}.section{font-size:18px;font-weight:bold;letter-spacing:2px;fill:#c6533f;text-transform:uppercase}.strong{font-weight:bold}.mutedText{fill:#78716c}.lightText{fill:#ffffff}.label{font-size:18px;fill:#78716c;letter-spacing:1px}.divider{stroke:#e7e5e4;stroke-width:1}.value{font-size:23px}</style>
-<rect width="1400" height="16" fill="#ff704f"/><rect x="70" y="238" width="1260" height="1" fill="#e7e5e4"/>
-${logoMarkup}<text x="230" y="112" class="company">TRAVEL4LIFE</text><text x="230" y="150" class="small mutedText">${text(company.website)}</text><text x="230" y="184" class="small mutedText">GSTIN ${text(company.gst)}</text>
-<text x="1330" y="108" text-anchor="end" font-size="54" font-weight="bold">INVOICE</text><text x="1330" y="155" text-anchor="end" class="small mutedText">${text(invoiceNumber)}</text>
-<rect x="1040" y="176" width="290" height="42" rx="21" fill="#292524"/><text x="1185" y="204" text-anchor="middle" class="lightText small">ISSUE · ${text(invoiceDates.issued)}</text>
-<rect x="70" y="282" width="610" height="230" rx="8" fill="#fafaf9"/><rect x="720" y="282" width="610" height="230" rx="8" fill="#fafaf9"/>
-<text x="100" y="330" class="section">Bill to</text><text x="100" y="375" class="body strong">${text(form.fullName)}</text><text x="100" y="412" class="value">${text(form.email)}</text><text x="100" y="449" class="value">${text(form.phone)}</text>${addressLines.map((line, index) => `<text x="100" y="${486 + index * 28}" class="small mutedText">${line}</text>`).join('')}${form.gstCompany ? `<text x="100" y="544" class="small mutedText">GST / Company: ${text(form.gstCompany)}</text>` : ''}
-<text x="750" y="330" class="section">Journey details</text><text x="750" y="375" class="body strong">${text(tripTitle)}</text><text x="750" y="412" class="value">${text(tripDestination)}</text><text x="750" y="449" class="value">${text(String(tripDuration))} days · ${totals.adults} adult${totals.adults === 1 ? '' : 's'}${totals.children ? ` · ${totals.children} child${totals.children === 1 ? '' : 'ren'}` : ''}</text><text x="750" y="486" class="small mutedText">${text(String(tripStartDate))} – ${text(String(tripEndDate))}</text>
-<rect x="70" y="560" width="1260" height="190" rx="8" fill="#292524"/><text x="100" y="608" font-size="18" letter-spacing="2" fill="#fdba74">SERVICE SUMMARY</text><text x="100" y="658" class="lightText strong" font-size="27">${text(tripTitle)}</text><text x="100" y="704" class="mutedText" font-size="21">Booking reference ${text(tripId || 'PACKAGE')}</text><text x="1300" y="658" text-anchor="end" font-size="21" fill="#fdba74">DUE ${text(invoiceDates.due)}</text>
-<text x="70" y="824" class="section">Charges</text><text x="1000" y="824" class="label" text-anchor="end">RATE</text><text x="1300" y="824" class="label" text-anchor="end">AMOUNT</text><line x1="70" y1="850" x2="1330" y2="850" class="divider"/>
-${chargeRowsMarkup}${taxRowsMarkup}
-<rect x="790" y="${taxY + 92}" width="540" height="115" rx="8" fill="#fff7ed"/><text x="820" y="${taxY + 139}" class="section">${customerPayments.length ? 'Balance due' : 'Total payable'}</text><text x="1300" y="${taxY + 178}" text-anchor="end" font-size="38" font-weight="bold" fill="#292524">${text(formatMoney(balanceDue, currencySymbol))}</text>
-${paymentsSection}
-${paymentPlanSection}
-<rect x="70" y="${detailsY}" width="610" height="430" rx="8" fill="#fafaf9"/><rect x="720" y="${detailsY}" width="610" height="430" rx="8" fill="#fafaf9"/>
-<text x="100" y="${detailsY + 48}" class="section">Payment details</text><text x="100" y="${detailsY + 100}" class="label">BANK ACCOUNT</text><text x="100" y="${detailsY + 138}" class="body strong">${text(company.bankName)}</text><text x="100" y="${detailsY + 178}" class="value">Account name · ${text(company.accountName)}</text><text x="100" y="${detailsY + 215}" class="value">Account number · ${text(company.accountNumber)}</text><text x="100" y="${detailsY + 252}" class="value">IFSC · ${text(company.ifsc)}</text><text x="100" y="${detailsY + 289}" class="value">${text(company.accountType)} account · ${text(company.bankLocation)}</text><text x="100" y="${detailsY + 334}" class="section">Secure online payment</text><text x="100" y="${detailsY + 372}" class="small mutedText">${text(company.cardUrl)}</text>
-<text x="750" y="${detailsY + 48}" class="section">Support &amp; terms</text><text x="750" y="${detailsY + 100}" class="label">TRAVEL4LIFE CUSTOMER CARE</text><text x="750" y="${detailsY + 138}" class="value">${text(company.phone)}</text><text x="750" y="${detailsY + 178}" class="value">${text(company.email)}</text><text x="750" y="${detailsY + 215}" class="small mutedText">${text(company.support)}</text><text x="750" y="${detailsY + 270}" class="body strong">Important</text><text x="750" y="${detailsY + 307}" class="small mutedText">Payment due within 14 days.</text><text x="750" y="${detailsY + 338}" class="small mutedText">This invoice is not payment confirmation.</text><text x="750" y="${detailsY + 369}" class="small mutedText">Availability and final itinerary remain subject to booking terms.</text>
-<line x1="70" y1="${footerY}" x2="1330" y2="${footerY}" class="divider"/><text x="70" y="${footerY + 48}" class="small mutedText">Travel4life Global · ${text(company.address)}</text><text x="1330" y="${footerY + 48}" text-anchor="end" class="small mutedText">Thank you for travelling with us.</text>
+<rect width="1400" height="${invoiceHeight}" fill="#FFFFFF"/>
+<defs>
+<clipPath id="travel-hero"><rect x="80" y="548" width="1240" height="230" rx="20"/></clipPath>
+</defs>
+<style>
+text{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;fill:#343A40}
+text[fill="#FFFFFF"]{fill:#FFFFFF}text[fill="#FFF8F1"]{fill:#FFF8F1}text[fill="#FF7654"]{fill:#FF7654}text[fill="#FF4028"]{fill:#FF4028}
+.brand{font-size:34px;font-weight:900;letter-spacing:-1px}.invoiceTitle{font-size:52px;font-weight:900;letter-spacing:-2px}.body{font-size:22px}.small{font-size:17px}.tiny{font-size:14px}.eyebrow{font-size:16px;font-weight:800;letter-spacing:2px;fill:#FF4028}.strong{font-weight:800}.muted{fill:#665650}.itemTitle{font-size:23px;font-weight:800}.itemMeta{font-size:17px;fill:#665650}.label{font-size:15px;font-weight:800;letter-spacing:1.4px;fill:#665650}.divider{stroke:#E8DED6;stroke-width:2}
+</style>
+<rect width="1400" height="22" fill="#FF4028"/>
+<rect x="80" y="54" width="1240" height="164" rx="22" fill="#F4F6F8"/>
+${logoMarkup}
+<text x="1288" y="112" text-anchor="end" class="invoiceTitle" fill="#343A40">TAX INVOICE</text>
+<rect x="1072" y="132" width="216" height="42" rx="21" fill="#FF4028"/>
+<text x="1180" y="160" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">BOOKING CONFIRMED</text>
+
+<text x="80" y="275" class="eyebrow">ISSUED TO</text>
+<text x="80" y="322" font-size="30" font-weight="900">${text(form.fullName)}</text>
+${customerAddressLines.map((line, index) => `<text x="80" y="${360 + index * 30}" class="body muted">${text(line)}</text>`).join('')}
+<text x="80" y="460" class="body">${text(form.phone)}  ·  ${text(form.email)}</text>
+<text x="80" y="498" class="small muted">GST / Company: ${text(form.gstCompany || 'Not applicable')}</text>
+
+<rect x="760" y="258" width="560" height="260" rx="18" fill="#FFF8F1"/>
+<text x="792" y="300" class="eyebrow">INVOICE DETAILS</text>
+<text x="792" y="344" class="label">INVOICE NUMBER</text>
+<text x="1288" y="344" text-anchor="end" class="body strong">${text(invoiceNumber)}</text>
+<text x="792" y="386" class="label">ORDER / REFERENCE</text>
+<text x="1288" y="386" text-anchor="end" class="body strong">${text(tripId || 'PACKAGE')}</text>
+<text x="792" y="428" class="label">ISSUE DATE</text>
+<text x="1288" y="428" text-anchor="end" class="body">${text(invoiceDates.issued)}</text>
+<text x="792" y="470" class="label">PAYMENT DUE</text>
+<text x="1288" y="470" text-anchor="end" class="body strong">${text(invoiceDates.due)}</text>
+
+<rect x="80" y="548" width="1240" height="230" rx="20" fill="#343A40"/>
+${tourImageDataUrl ? `<image href="${tourImageDataUrl}" x="680" y="548" width="640" height="230" preserveAspectRatio="xMidYMid slice" opacity="0.30" clip-path="url(#travel-hero)"/><rect x="80" y="548" width="1240" height="230" rx="20" fill="#343A40" opacity="0.56" clip-path="url(#travel-hero)"/>` : ''}
+<text x="112" y="594" font-size="16" font-weight="800" letter-spacing="2" fill="#FF4028">YOUR TRAVEL</text>
+<text x="112" y="646" font-size="34" font-weight="900" fill="#FFFFFF">${text(displayTripTitle)}</text>
+<text x="112" y="694" class="body" fill="#FFF8F1">${text(tripDestination)}</text>
+<text x="112" y="736" class="small" fill="#FFFFFF">${text(String(tripDuration))} days  ·  ${totals.adults} adult${totals.adults === 1 ? '' : 's'}${totals.children ? `  ·  ${totals.children} child${totals.children === 1 ? '' : 'ren'}` : ''}</text>
+<text x="1288" y="646" text-anchor="end" font-size="16" font-weight="800" fill="#FF4028">BOOKING STATUS</text>
+<text x="1288" y="694" text-anchor="end" font-size="25" font-weight="900" fill="#FFFFFF">${text(paymentStatus)}</text>
+<text x="1288" y="736" text-anchor="end" class="small" fill="#FFF8F1">${text(String(tripStartDate))} — ${text(String(tripEndDate))}</text>
+
+<text x="80" y="846" class="eyebrow">BOOKING SUMMARY</text>
+<text x="112" y="898" class="label">DESCRIPTION</text>
+<text x="900" y="898" text-anchor="end" class="label">UNIT PRICE</text>
+<text x="1040" y="898" text-anchor="middle" class="label">QTY</text>
+<text x="1288" y="898" text-anchor="end" class="label">AMOUNT</text>
+<line x1="80" y1="922" x2="1320" y2="922" class="divider"/>
+${itemRowsMarkup}
+
+<rect x="760" y="${summaryY - 38}" width="560" height="${excludeTaxes ? 190 : 242}" rx="18" fill="#FFF8F1"/>
+${taxRowsMarkup}
+<line x1="792" y1="${totalY - 12}" x2="1288" y2="${totalY - 12}" class="divider"/>
+<text x="792" y="${totalY + 38}" class="label">${customerPayments.length ? 'BALANCE DUE' : 'TOTAL PAYABLE'}</text>
+<text x="1288" y="${totalY + 42}" text-anchor="end" font-size="38" font-weight="900" fill="#FF4028">${text(formatMoney(balanceDue, currencySymbol))}</text>
+<text x="792" y="${totalY + 76}" class="tiny muted">${excludeTaxes ? 'Taxes excluded' : 'GST and TCS calculated at the applicable rates'}</text>
+
+${extraSection}
+
+<rect x="80" y="${detailsY}" width="604" height="310" rx="18" fill="#FFF8F1"/>
+<text x="112" y="${detailsY + 48}" class="eyebrow">PAYMENT DETAILS</text>
+<text x="112" y="${detailsY + 92}" class="small">Bank transfer</text>
+<text x="112" y="${detailsY + 130}" class="body strong">${text(company.bankName)}</text>
+<text x="112" y="${detailsY + 168}" class="small muted">Account name  ·  ${text(company.accountName)}</text>
+<text x="112" y="${detailsY + 202}" class="small muted">Account no.  ·  ${text(company.accountNumber)}</text>
+<text x="112" y="${detailsY + 236}" class="small muted">IFSC  ·  ${text(company.ifsc)}  ·  ${text(company.accountType)} account</text>
+<text x="112" y="${detailsY + 270}" class="tiny muted">Pay securely: ${text(company.cardUrl)}</text>
+
+<rect x="716" y="${detailsY}" width="604" height="310" rx="18" fill="#FFF8F1"/>
+<text x="748" y="${detailsY + 48}" class="eyebrow">TRAVEL4LIFE</text>
+<text x="748" y="${detailsY + 88}" class="body strong">${text(company.name)}</text>
+${companyAddressLines.map((line, index) => `<text x="748" y="${detailsY + 126 + index * 30}" class="small muted">${text(line)}</text>`).join('')}
+<text x="748" y="${detailsY + 206}" class="body strong">${text(company.phone)}</text>
+<text x="748" y="${detailsY + 244}" class="small">${text(company.email)}</text>
+<text x="748" y="${detailsY + 278}" class="tiny muted">GST ${text(company.gst)} · MSME ${text(company.msme)}</text>
+
+<rect x="80" y="${footerY}" width="1240" height="220" rx="18" fill="#FFF8F1"/>
+<line x1="684" y1="${footerY + 26}" x2="684" y2="${footerY + 194}" class="divider"/>
+<text x="112" y="${footerY + 38}" class="eyebrow">ISSUED BY</text>
+<text x="112" y="${footerY + 70}" class="small strong">${text(company.name)}, Sheela Kapoor</text>
+${companyAddressLines.slice(0, 3).map((line, index) => `<text x="112" y="${footerY + 96 + index * 20}" class="tiny muted">${text(line)}</text>`).join('')}
+<text x="112" y="${footerY + 158}" class="tiny muted">GSTIN: ${text(company.gst)}</text>
+<text x="112" y="${footerY + 180}" class="tiny muted">MSME: ${text(company.msme)}</text>
+
+<text x="720" y="${footerY + 38}" class="eyebrow">CONTACT &amp; FOLLOW</text>
+<text x="720" y="${footerY + 68}" class="tiny">Customer service: ${text(company.phone)}</text>
+<text x="720" y="${footerY + 91}" class="tiny">Travel concierge: +91 95114 46642  ·  ${text(company.email)}</text>
+<text x="720" y="${footerY + 114}" class="tiny">Website: www.travel4life.net</text>
+<text x="720" y="${footerY + 140}" class="tiny">Instagram: instagram.com/travel4life_net</text>
+<text x="720" y="${footerY + 163}" class="tiny">Facebook: facebook.com/travellife2  ·  facebook.com/thetravellersstore</text>
+<text x="720" y="${footerY + 186}" class="tiny">Reviews: travel4life.net/#reviews  ·  Google: share.google/A8SbO5BriJrmdT7Zl</text>
+
+<rect x="80" y="${footerY + 240}" width="1240" height="58" rx="29" fill="#FF4028"/>
+<text x="700" y="${footerY + 276}" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">Payment required within 7 days · Passport and PAN copies may be required to confirm travel</text>
+<text x="80" y="${footerY + 328}" class="tiny muted">Thank you for travelling with Travel4life</text>
+<text x="1320" y="${footerY + 328}" text-anchor="end" class="tiny muted">This invoice is not payment confirmation unless marked PAID IN FULL</text>
 </svg>`;
   };
 
