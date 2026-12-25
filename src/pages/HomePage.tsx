@@ -240,7 +240,9 @@ export const HomePage: React.FC = () => {
       <SectionDivider />
 
       {/* Client Gallery */}
-      <DeferredHomeSection reserveHeight={520}><ViralGallery /></DeferredHomeSection>
+      <div id="traveler-stories" className="scroll-mt-24">
+        <DeferredHomeSection reserveHeight={520}><ViralGallery /></DeferredHomeSection>
+      </div>
 
       <SectionDivider />
 

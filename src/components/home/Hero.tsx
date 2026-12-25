@@ -1,5 +1,6 @@
 import React, { useState, useEffect, memo, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { Camera, CalendarDays, Star } from 'lucide-react';
 import { SearchBar } from '../search/SearchBar';
 import type { SearchFilters, Trip } from '../../types';
 
@@ -199,6 +200,27 @@ const Hero: React.FC<HeroProps> = memo(({ trips, tripsLoading, searchTrips }) =>
                   >
                     Planning Tomorrowland travel?
                   </a>
+                  <div className="mx-auto mt-1 flex max-w-2xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2 text-[10px] font-semibold text-white/90 sm:text-xs lg:mx-0 lg:justify-start lg:px-0">
+                    <a
+                      href="#reviews"
+                      aria-label="Read our 4.7 out of 5 customer reviews"
+                      className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" aria-hidden="true" />
+                      <span>4.7/5 customer rating</span>
+                    </a>
+                    <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 backdrop-blur-sm">
+                      <CalendarDays className="h-3.5 w-3.5 text-teal-200" aria-hidden="true" />
+                      <span>13 years being festive</span>
+                    </span>
+                    <a
+                      href="#traveler-stories"
+                      className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <Camera className="h-3.5 w-3.5 text-teal-200" aria-hidden="true" />
+                      <span>Real traveler stories</span>
+                    </a>
+                  </div>
               </div>
             </div>
         </div>

@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, Instagram, MapPin } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useGallery, type GalleryImage } from '../../hooks/useGallery';
 import { useSlowMobileCarousel } from '../../hooks/useSlowMobileCarousel';
 import { openWhatsAppEnquiry } from '../common/whatsappEnquiryEvent';
+import { getTravelerInstagramProfile } from '../../data/travelerInstagramProfiles';
 
 function ReelCard({ image, index }: { image: GalleryImage; index: number }) {
   const [progress, setProgress] = useState(0);
   const reduceMotion = useReducedMotion();
   const destination = image.location || image.trip_title || 'a group adventure';
+  const instagramProfile = getTravelerInstagramProfile(image.client_name);
 
   return (
     <motion.article
@@ -53,6 +55,18 @@ function ReelCard({ image, index }: { image: GalleryImage; index: number }) {
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" aria-hidden="true" />
+      {instagramProfile && image.client_name && (
+        <a
+          href={instagramProfile}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Follow ${image.client_name} on Instagram`}
+          className="absolute right-3 top-3 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/70 bg-white/95 px-3 text-xs font-semibold text-gray-900 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+        >
+          <Instagram className="h-3.5 w-3.5 text-pink-600" aria-hidden="true" />
+          Follow
+        </a>
+      )}
       <div className="absolute inset-x-0 bottom-0 p-4 text-white">
         <p className="flex items-center gap-1.5 text-xs text-white/80">
           <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

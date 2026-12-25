@@ -13,7 +13,18 @@ export interface GalleryImage {
   created_at: string;
 }
 
-const FALLBACK_IMAGES = [
+const PUBLIC_TRAVELER_IMAGES: { url: string; name: string; location?: string }[] = [
+  { url: '/Ayush.jpeg', name: 'Ayush', location: 'Tomorrowland Thailand 2026' },
+  { url: '/Ishan%20&%20Rahul.jpeg', name: 'Ishan & Rahul', location: 'Tomorrowland Thailand 2026' },
+  { url: '/Ishpreet Singh.jpeg', name: 'Ishpreet Singh', location: 'Tomorrowland Thailand 2026' },
+  { url: '/Ria Vamsi.jpeg', name: 'Ria Vamsi', location: 'Tomorrowland Thailand 2026' },
+  { url: '/Sushil Mathew.jpeg', name: 'Sushil Mathew', location: 'Tomorrowland Thailand 2026' },
+  { url: '/Vaibhav Rastogi.jpeg', name: 'Vaibhav Rastogi', location: 'Tomorrowland Thailand 2026' },
+  { url: '/Vamsi.jpeg', name: 'Vamsi', location: 'Tomorrowland Thailand 2026' },
+];
+
+const FALLBACK_IMAGES: { url: string; name: string; location?: string }[] = [
+  ...PUBLIC_TRAVELER_IMAGES,
   { url: '/optimized/winter1.webp', name: 'Dr. Ankit Yadav', location: 'Tomorrowland Winter 2026' },
   { url: '/winter.jpeg', name: 'Vumi Bahl', location: 'Tomorrowland Winter 2026' },
   { url: '/2.jpg', name: 'Diane Edhume', location: 'Tomorrowland Belgium 2022' },
@@ -66,7 +77,18 @@ export function useGallery() {
       if (fetchError) throw fetchError;
 
       if (data && data.length > 0) {
-        setImages(data);
+        const publicImages: GalleryImage[] = PUBLIC_TRAVELER_IMAGES
+          .filter((image) => !data.some((galleryImage) => galleryImage.image_url === image.url))
+          .map((image, index) => ({
+            id: `public-traveler-${index}`,
+            image_url: image.url,
+            client_name: image.name,
+            location: image.location,
+            display_order: data.length + index,
+            active: true,
+            created_at: new Date().toISOString(),
+          }));
+        setImages([...publicImages, ...data]);
       } else {
         const fallbackData: GalleryImage[] = FALLBACK_IMAGES.map((img, index) => ({
           id: `fallback-${index}`,

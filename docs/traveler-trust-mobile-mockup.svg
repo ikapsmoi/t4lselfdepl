@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="780" viewBox="0 0 390 780" role="img" aria-labelledby="title description">
+  <title id="title">Compact Travel4Life mobile traveler carousel concept</title>
+  <desc id="description">A minimal homepage section in the site's light and teal style, showing one traveler photo with a Follow button.</desc>
+  <defs>
+    <linearGradient id="photoShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08111f" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#08111f" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#08111f" stop-opacity=".82"/>
+    </linearGradient>
+    <clipPath id="photoCrop"><rect x="16" y="286" width="358" height="282" rx="18"/></clipPath>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="9" flood-color="#102032" flood-opacity=".10"/>
+    </filter>
+  </defs>
+
+  <rect width="390" height="780" fill="#f9fafb"/>
+
+  <rect width="390" height="60" fill="#ffffff"/>
+  <text x="18" y="37" font-family="Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="-.6" fill="#14202b">travel4life</text>
+  <circle cx="352" cy="30" r="17" fill="#f3f4f6"/>
+  <path d="M345 26h14M345 30h14M345 34h14" stroke="#374151" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M0 59.5h390" stroke="#e5e7eb"/>
+
+  <rect x="16" y="74" width="358" height="86" rx="16" fill="#fff8f1" stroke="#e6e9eb"/>
+  <rect x="27" y="88" width="4" height="58" rx="2" fill="#0f766e"/>
+  <text x="42" y="101" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1" fill="#b45309">FEATURED TRIP</text>
+  <text x="42" y="122" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#17212b">Tomorrowland Thailand 2026</text>
+  <text x="42" y="141" font-family="Arial, sans-serif" font-size="10" fill="#68747d">See the trip details and travel options</text>
+  <path d="M346 115h13m-5-5 5 5-5 5" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="18" y="201" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.35" fill="#0f766e">SHARED BY OUR TRAVELERS</text>
+  <text x="18" y="231" font-family="Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-.55" fill="#111827">Follow our regulars</text>
+  <text x="18" y="254" font-family="Arial, sans-serif" font-size="13" fill="#6b7280">See their stories, one trip at a time.</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="16" y="278" width="358" height="300" rx="20" fill="#ffffff"/>
+  </g>
+  <g clip-path="url(#photoCrop)">
+    <image href="../public/Ishpreet%20Singh.jpeg" x="16" y="286" width="358" height="282" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="16" y="286" width="358" height="282" fill="url(#photoShade)"/>
+  </g>
+  <rect x="29" y="299" width="53" height="27" rx="13.5" fill="#ffffff" fill-opacity=".92"/>
+  <circle cx="42" cy="312.5" r="4" fill="#0f766e"/>
+  <text x="52" y="316" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2937">1 / 7</text>
+
+  <text x="31" y="507" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Ishpreet Singh</text>
+  <text x="31" y="528" font-family="Arial, sans-serif" font-size="12" font-weight="500" fill="#f3f4f6">Tomorrowland Thailand 2026</text>
+  <text x="31" y="548" font-family="Arial, sans-serif" font-size="10" fill="#e5e7eb">Traveler story</text>
+
+  <rect x="265" y="513" width="96" height="42" rx="21" fill="#ffffff"/>
+  <g transform="translate(278 525)" fill="none" stroke="#0f766e" stroke-width="1.5">
+    <rect x="0" y="0" width="17" height="17" rx="5"/>
+    <circle cx="8.5" cy="8.5" r="3.5"/>
+    <circle cx="13.1" cy="3.9" r="1" fill="#0f766e" stroke="none"/>
+  </g>
+  <text x="302" y="539" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0f766e">Follow</text>
+
+  <g transform="translate(146 606)">
+    <circle cx="0" cy="0" r="4" fill="#0f766e"/>
+    <circle cx="17" cy="0" r="3" fill="#d1d5db"/>
+    <circle cx="34" cy="0" r="3" fill="#d1d5db"/>
+    <circle cx="51" cy="0" r="3" fill="#d1d5db"/>
+    <circle cx="68" cy="0" r="3" fill="#d1d5db"/>
+    <circle cx="85" cy="0" r="3" fill="#d1d5db"/>
+    <circle cx="102" cy="0" r="3" fill="#d1d5db"/>
+  </g>
+  <text x="18" y="646" font-family="Arial, sans-serif" font-size="11" fill="#6b7280">Swipe to meet the next traveler</text>
+  <circle cx="354" cy="642" r="18" fill="#ffffff" stroke="#d1d5db"/>
+  <path d="M347 642h13m-5-5 5 5-5 5" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M18 685h354" stroke="#e5e7eb"/>
+  <text x="18" y="714" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#374151">More real stories from our travel community</text>
+  <text x="18" y="735" font-family="Arial, sans-serif" font-size="11" fill="#6b7280">A compact swipe—not another full-page gallery.</text>
+</svg>
