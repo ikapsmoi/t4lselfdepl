@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Users, Calendar, MapPin, Shield, Heart, Share2, X, Home,
-  CheckCircle, XCircle, AlertTriangle, MessageCircle
+  CheckCircle, XCircle, AlertTriangle, MessageCircle, Sparkles
 } from 'lucide-react';
 import { Trip, Booking } from '../../types';
 import { Button } from '../ui/Button';
@@ -12,6 +12,7 @@ import { ReviewSection } from './ReviewSection';
 import { VRPreview } from '../vr/VRPreview';
 import { InquireNowModal } from './InquireNowModal';
 import { PromoteTripModal } from './PromoteTripModal';
+import { TourOfferCardModal } from './TourOfferCardModal';
 import { BookingConfirmationDisplayModal } from './BookingConfirmationDisplayModal';
 import { TRIP_TYPES, DIFFICULTY_LEVELS } from '../../utils/constants';
 import { getCurrencySymbol } from '../../utils/constants';
@@ -39,6 +40,7 @@ export const TripDetails: React.FC<TripDetailsProps> = ({ trip, onClose, quoteOn
   const [showVRPreview, setShowVRPreview] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const [showPromoteModal, setShowPromoteModal] = useState(false);
+  const [showOfferCardModal, setShowOfferCardModal] = useState(false);
   const [showExistingBookingConfirmationModal, setShowExistingBookingConfirmationModal] = useState(false);
   const [userBookingForThisTrip, setUserBookingForThisTrip] = useState<Booking | null>(null);
 
@@ -160,6 +162,9 @@ export const TripDetails: React.FC<TripDetailsProps> = ({ trip, onClose, quoteOn
           <div className="flex items-center justify-center space-x-1.5 md:space-x-2 mt-2 md:mt-3 max-w-7xl mx-auto">
               <Button variant="ghost" size="sm" onClick={handleShare} icon={Share2} className="text-[10px] px-2 py-1 md:text-sm">
                 Share
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setShowOfferCardModal(true)} icon={Sparkles} className="text-[10px] px-2 py-1 md:text-sm">
+                Offer card
               </Button>
               <Button variant="ghost" size="sm" onClick={() => setShowVRPreview(true)} icon={MapPin} className="text-[10px] px-2 py-1 md:text-sm">
                 Preview Route
@@ -543,6 +548,11 @@ export const TripDetails: React.FC<TripDetailsProps> = ({ trip, onClose, quoteOn
       <PromoteTripModal
         isOpen={showPromoteModal}
         onClose={() => setShowPromoteModal(false)}
+        trip={trip}
+      />
+      <TourOfferCardModal
+        isOpen={showOfferCardModal}
+        onClose={() => setShowOfferCardModal(false)}
         trip={trip}
       />
 

@@ -1,9 +1,6 @@
 // src/utils/formatters.ts
 interface ItineraryCity {
   city_name: string;
-  state_name: string;
-  country?: string;
-  nights?: number;
 }
 
 export const formatCitiesForDisplay = (cities: ItineraryCity[] | undefined): string => {
