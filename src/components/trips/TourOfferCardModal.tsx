@@ -22,9 +22,9 @@ const formatDate = (date: string): string => new Date(date).toLocaleDateString('
 });
 
 const travel4lifeSocialLinks = [
-  { label: 'Instagram', shortLabel: 'Instagram', platform: 'instagram', href: 'https://www.instagram.com/travel4life_net/' },
-  { label: 'Facebook', shortLabel: 'Facebook', platform: 'facebook', href: 'https://www.facebook.com/thetravellersstore/' },
-  { label: 'Google Reviews', shortLabel: 'Google', platform: 'google', href: 'https://share.google/A8SbO5BriJrmdT7Zl' },
+  { label: 'Instagram', imageHandle: '@travel4life_net', platform: 'instagram', href: 'https://www.instagram.com/travel4life_net/' },
+  { label: 'Facebook', imageHandle: '/thetravellersstore', platform: 'facebook', href: 'https://www.facebook.com/thetravellersstore/' },
+  { label: 'Google Reviews', imageHandle: 'Write a review', platform: 'google', href: 'https://share.google/A8SbO5BriJrmdT7Zl' },
 ] as const;
 
 const SocialIcon: React.FC<{ platform: typeof travel4lifeSocialLinks[number]['platform']; className?: string }> = ({
@@ -166,12 +166,12 @@ export const TourOfferCardModal: React.FC<TourOfferCardModalProps> = ({ isOpen, 
               src={resolvedImage.src}
               alt=""
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[53%] w-full object-cover"
+              className="absolute inset-x-0 top-0 h-[44%] w-full object-cover"
               onError={event => { event.currentTarget.style.display = 'none'; }}
             />
-            <div className="absolute inset-x-0 top-0 h-[53%] bg-gradient-to-b from-[#111820]/55 via-[#111820]/5 to-[#111820]/70" />
-            <div className="absolute inset-x-0 bottom-0 top-[47%] rounded-t-[26px] bg-[#fbfaf6]" />
-            <div className="relative flex h-full flex-col p-[5.5%]">
+            <div className="absolute inset-x-0 top-0 h-[44%] bg-gradient-to-b from-[#111820]/55 via-[#111820]/5 to-[#111820]/70" />
+            <div className="absolute inset-x-0 bottom-0 top-[38%] rounded-t-[26px] bg-[#fbfaf6]" />
+            <div className="relative flex h-full flex-col p-[5%]">
               <div className="flex items-center justify-between gap-2">
                 <div className="rounded-full bg-[#fbfaf6]/95 px-3 py-1.5 text-[10px] font-extrabold tracking-wide text-[#17212b]">
                   travel4life
@@ -182,37 +182,37 @@ export const TourOfferCardModal: React.FC<TourOfferCardModalProps> = ({ isOpen, 
               </div>
 
               <div className="mt-auto">
-                <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#14776f]">
+                <p className="mb-0.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#14776f]">
                   {destination} <span className="text-[#d58a32]">·</span> {trip.duration} days
                 </p>
-                <h2 className="line-clamp-2 break-words text-[clamp(1.25rem,5.5vw,1.8rem)] font-extrabold leading-[1.05] tracking-tight">
+                <h2 className="line-clamp-2 break-words text-[clamp(1rem,3.8vw,1.3rem)] font-extrabold leading-[1.04] tracking-tight">
                   {trip.title}
                 </h2>
-                <p className="mt-1 line-clamp-1 text-[10px] font-medium text-[#68777d]">{dateRange}</p>
+                <p className="mt-0.5 line-clamp-1 text-[9px] font-medium text-[#68777d]">{dateRange}</p>
 
-                <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-[#f1f5f2] px-2.5 py-1.5">
+                <div className="mt-1.5 flex min-h-8 items-center justify-between gap-2 rounded-xl bg-[#f1f5f2] px-2.5 py-1">
                   <span className="inline-flex min-w-0 items-center gap-1 text-[10px] font-bold text-[#334047]">
                     <Star className="h-3 w-3 shrink-0 fill-[#d58a32] text-[#d58a32]" aria-hidden="true" />
                     4.7/5 Travel4life reviews
                   </span>
-                  <span className="shrink-0 text-[9px] font-bold text-[#334047]">13 years festive</span>
+                  <span className="shrink-0 text-[8px] font-bold text-[#334047]">13 years festive</span>
                 </div>
 
-                <div className="mt-2 grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-2">
-                  <div className="min-w-0 rounded-xl border border-[#e5e9e6] bg-white px-2.5 py-1.5">
+                <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-1.5">
+                  <div className="flex min-h-11 min-w-0 flex-col justify-center rounded-xl border border-[#e5e9e6] bg-white px-2">
                     <p className="text-[8px] font-extrabold uppercase tracking-wide text-[#68777d]">
                       {hasPrice ? 'Per person' : 'Trip price'}
                     </p>
-                    <p className="mt-0.5 truncate text-sm font-extrabold leading-tight">{price}</p>
+                    <p className="truncate text-[13px] font-extrabold leading-tight">{price}</p>
                   </div>
-                  <div className="flex min-w-0 items-center gap-2 rounded-xl bg-[#11776f] px-2.5 py-1.5 text-white">
+                  <div className="flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl bg-[#11776f] px-2 text-white">
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="text-[9px] font-extrabold uppercase leading-tight tracking-wide">Ask us on WhatsApp</span>
                   </div>
                 </div>
 
                 {(discount > 0 || earlyBirdDiscount > 0) && (
-                  <p className="mt-1 line-clamp-1 text-[9px] font-bold text-[#14776f]">
+                  <p className="mt-1 line-clamp-1 text-[8px] font-bold text-[#14776f]">
                     {[
                       discount > 0 ? `Group offer ${discount}% off for 4+` : '',
                       earlyBirdDiscount > 0 ? `Early booking ${earlyBirdDiscount}% off` : '',
@@ -220,28 +220,33 @@ export const TourOfferCardModal: React.FC<TourOfferCardModalProps> = ({ isOpen, 
                   </p>
                 )}
 
-                <div className="mt-2 flex items-center gap-1.5">
-                  {travel4lifeSocialLinks.map(({ label, shortLabel, platform, href }) => (
+                <div className="mt-1.5 flex items-stretch gap-1">
+                  {travel4lifeSocialLinks.map(({ label, imageHandle, platform, href }) => (
                     <a
                       key={platform}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Travel4life ${label}`}
-                      className="inline-flex min-h-7 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border border-[#e0e7e5] bg-white px-1.5 text-[9px] font-bold text-[#334047]"
+                      className="flex min-h-10 min-w-0 flex-1 flex-col items-center justify-center rounded-lg border border-[#e0e7e5] bg-white px-1 py-1 text-[#334047]"
                     >
-                      <SocialIcon platform={platform} className="h-3 w-3 shrink-0" />
-                      <span className="truncate">{shortLabel}</span>
+                      <span className="inline-flex items-center gap-1 text-[8px] font-bold leading-none">
+                        <SocialIcon platform={platform} className="h-3 w-3 shrink-0" />
+                        {label === 'Google Reviews' ? 'Google' : label}
+                      </span>
+                      <span className="mt-1 max-w-full break-all text-center text-[7px] font-semibold leading-none text-[#68777d]">
+                        {imageHandle}
+                      </span>
                     </a>
                   ))}
                 </div>
 
-                <div className="mt-1.5 flex items-center justify-between gap-2 text-[8px] font-semibold text-[#68777d]">
+                <div className="mt-1 flex items-center justify-between gap-2 text-[8px] font-semibold text-[#68777d]">
                   <span>travel4life.net</span>
                   <span className="truncate text-right">Dates &amp; availability on inquiry</span>
                 </div>
                 {resolvedImage.credit && (
-                  <p className="mt-1 line-clamp-1 text-[7px] text-[#68777d]">
+                  <p className="mt-0.5 line-clamp-1 text-[7px] text-[#68777d]">
                     Photo: {resolvedImage.credit.artist} · {resolvedImage.credit.license}
                   </p>
                 )}
