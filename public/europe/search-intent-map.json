@@ -1,11 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-10-02",
+  "reviewedOn": "2026-12-23",
   "evidence": {
-    "searchConsoleExport": "travel4life.net-Performance-on-Search-2026-09-23",
-    "finding": "The supplied export contains no Europe destination queries or Europe landing-page rows.",
-    "limitation": "Query families below are intent hypotheses, not measured demand or proof of current product availability.",
-    "pagePolicy": "Use one substantial Europe hub until destination-specific product relevance and differentiated content justify a separate page."
+    "limitation": "Query families below are planning hypotheses, not measured demand or proof of current product availability."
   },
   "europe_search_intents": [
     {

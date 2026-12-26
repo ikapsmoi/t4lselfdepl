@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title description">
+  <title id="title">Travel4life Tomorrowland Thailand 2026 share card concept</title>
+  <desc id="description">A mobile-first tour offer image using a real Tomorrowland traveler photo, a concise trip promise, traveler trust signals and a WhatsApp inquiry call to action.</desc>
+  <defs>
+    <linearGradient id="photoShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111820" stop-opacity=".48"/>
+      <stop offset=".48" stop-color="#111820" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#111820" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="tealButton" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11776f"/>
+      <stop offset="1" stop-color="#075c57"/>
+    </linearGradient>
+    <clipPath id="cardFrame">
+      <rect x="0" y="0" width="1080" height="1350" rx="50"/>
+    </clipPath>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="24" flood-color="#102032" flood-opacity=".16"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="1350" fill="#e9eef0"/>
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#cardFrame)">
+      <rect width="1080" height="1350" fill="#fbfaf6"/>
+      <image href="../public/optimized/tml1.webp" x="0" y="0" width="1080" height="755" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="0" y="0" width="1080" height="755" fill="url(#photoShade)"/>
+
+      <rect x="68" y="62" width="252" height="72" rx="36" fill="#fbfaf6" fill-opacity=".96"/>
+      <circle cx="108" cy="98" r="13" fill="#14776f"/>
+      <path d="M101 99c5-12 9-12 14-1-5 9-9 10-14 1Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="137" y="108" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" letter-spacing="-.5" fill="#17212b">travel4life</text>
+
+      <rect x="758" y="69" width="254" height="54" rx="27" fill="#17212b" fill-opacity=".62" stroke="#fff" stroke-opacity=".48" stroke-width="1.5"/>
+      <text x="885" y="104" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="2.5" fill="#fff">FESTIVAL ESCAPE</text>
+
+      <rect x="68" y="631" width="358" height="52" rx="26" fill="#fbfaf6" fill-opacity=".95"/>
+      <circle cx="98" cy="657" r="7" fill="#14776f"/>
+      <text x="120" y="665" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="1.1" fill="#26343b">PAST TRAVELER PHOTO</text>
+
+      <rect x="0" y="716" width="1080" height="634" fill="#fbfaf6"/>
+      <path d="M68 770h95" stroke="#d58a32" stroke-width="7" stroke-linecap="round"/>
+      <text x="68" y="818" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="3.3" fill="#14776f">THAILAND · 2026</text>
+      <text x="68" y="887" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.7" fill="#17212b">Tomorrowland</text>
+      <text x="68" y="948" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.7" fill="#17212b">Thailand 2026</text>
+      <text x="68" y="999" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#52616a">Find your festival people. Make the story yours.</text>
+
+      <rect x="68" y="1030" width="944" height="84" rx="18" fill="#f1f5f2"/>
+      <text x="98" y="1065" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="1.2" fill="#53636a">TRUSTED BY FESTIVAL LOVERS</text>
+      <text x="98" y="1094" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17212b">★ 4.7/5 traveler rating</text>
+      <path d="M522 1051v43" stroke="#ccd7d3" stroke-width="2"/>
+      <text x="560" y="1094" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#17212b">13 years being festive</text>
+
+      <rect x="68" y="1140" width="944" height="104" rx="20" fill="url(#tealButton)"/>
+      <circle cx="119" cy="1192" r="23" fill="none" stroke="#fff" stroke-width="3"/>
+      <path d="M106 1212l4-13m26-8c-2-9-13-15-23-9-9 6-7 19 2 24 6 3 12 1 17-3l-5-3-4 3c-3-1-6-4-7-7l3-4-3-6-5 1c-2 5 1 12 6 17 4 4 12 7 17 3 4-3 5-7 4-10Z" fill="#fff"/>
+      <text x="176" y="1186" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" letter-spacing="1.4" fill="#fff">ASK US ABOUT THE TRIP</text>
+      <text x="176" y="1218" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="500" fill="#e4f2ef">Message Travel4life on WhatsApp</text>
+      <path d="M955 1192h24m-9-9 9 9-9 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <text x="68" y="1294" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#45545b">travel4life.net</text>
+      <text x="1012" y="1294" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#68777d">Dates &amp; current package details on inquiry</text>
+    </g>
+  </g>
+</svg>

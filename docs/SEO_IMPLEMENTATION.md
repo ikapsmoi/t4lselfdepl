@@ -63,7 +63,7 @@ The 23 October 2026 Search Console export contains early, low-volume Europe sign
 
 ## Search Console evidence and SEO War Room
 
-The admin dashboard includes a Supabase-backed SEO War Room for separate Search Console query, page, and search-appearance CSV snapshots, one-primary-page query ownership, manual page-readiness assessments, and a dated SEO change log. Apply `supabase/migrations/20261006123800_seo_growth_command_center.sql` after the admin trip-management policy migration. The data tables are restricted to authenticated admin profiles; the footer password alone does not grant database access. CSV exports remain private and are not copied into the public site.
+The admin dashboard includes a Supabase-backed SEO War Room for separate Search Console query, page, and search-appearance CSV snapshots, one-primary-page query ownership, manual page-readiness assessments, and a dated SEO change log. Apply `supabase/migrations/20261006123800_seo_growth_command_center.sql` after the admin trip-management policy migration. The data tables are restricted to authenticated admin profiles; the footer password alone does not grant database access. CSV exports and Search Console performance metrics are kept out of public assets.
 
 ### 23 October 2026 Search Console snapshot
 
@@ -75,9 +75,38 @@ Source-only snippet updates made on 23 October: the Winter description now state
 
 The older `travel4life.net-Performance-on-Search-2026-09-23` exports also do not reconcile to one total: `Chart.csv` contains 92 daily rows (22 June–21 September 2026) and 56 clicks/680 impressions; `Queries.csv` contains 47 data rows and 27/292; `Pages.csv` contains four data rows and 56/882. That historical export's query and page sheets contain no Tomorrowland, Corbett, or Europe rows. Use each dimension as its own evidence set, keep planned destination queries labelled as hypotheses, and do not infer zero demand from omitted or privacy-thresholded rows.
 
-The Tomorrowland hub now owns general India-first travel planning and links to a separate package due-diligence page. That page provides a factual checklist rather than claiming live package inventory, ticket access, fixed pricing, or an official festival relationship. It is included in the static sitemap and editorial validator. The historical export does not justify changing UUID product canonicals; retain existing product URLs unless future Search Console evidence and a reviewed redirect map support a migration.
+The Tomorrowland hub owns general India-first travel planning and links to a separate package due-diligence page. That page provides a factual checklist and build-time cards for eligible future Tomorrowland listings; ticket access and package inclusions are not implied unless the specific listing says so. It is included in the static sitemap and editorial validator. The historical export does not justify changing UUID product canonicals; retain existing product URLs unless future Search Console evidence and a reviewed redirect map support a migration.
 
 The readiness form preserves the supplied dimension weights and requires all dimensions to have evidence-backed integer scores before saving. Those weights add up to 95 points even though the brief's label bands use a 100-point scale; the War Room surfaces that mismatch instead of silently changing the requested rubric. This manual editorial checklist is not a Google ranking prediction. Opportunity CTR thresholds are also explicitly heuristic. Validate the code with `npm run test:seo`, `npm run seo:validate`, and `npm run seo:validate:sitemaps` after a production build; only `npm run seo:validate:production` on the deployed host can establish live HTTP redirect, status, and content-type behavior.
+
+### 23 December 2026 Search Console review
+
+The supplied `travel4life.net-Performance-on-Search-2026-12-23.xlsx` is a Web search, Last 3 months export. The Chart sheet has 91 daily rows from 22 September through 21 December 2026: 126 clicks and 5,936 impressions (2.12% CTR). The impression-weighted mean of its daily average positions is 12.44; this property-wide average is not a keyword ranking and does not mean every query is on page two.
+
+The latest complete 28 days (24 November–21 December) report 24 clicks / 1,309 impressions (1.83% CTR) and a 13.81 impression-weighted mean of daily position. The previous 28 days (27 October–23 November) report 36 / 2,186 (1.65%) and 13.25. Clicks fell 33.3% and impressions fell 40.1%; the small CTR increase does not offset the traffic loss, and average position worsened. This is a negative short-term trend, not evidence that a specific SEO change caused it.
+
+Visible high-intent query rows:
+
+| Query | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| `mysteryland 2027` | 7 | 952 | 0.7% | 8.98 |
+| `tomorrowland packages from india` | 0 | 133 | 0% | 20.60 |
+| `tomorrowland india` | 1 | 51 | 2.0% | 21.51 |
+| `tomorrowland packages` | 1 | 40 | 2.5% | 36.62 |
+| `tomorrowland 2027 tickets price in indian rupees` | 0 | 34 | 0% | 5.71 |
+
+The separate Pages sheet reports `/tomorrowland/packages/` at 7 clicks / 499 impressions (1.4% CTR, position 17.58), `/tomorrowland/belgium/` at 7 / 273 (2.6%, 12.67), and `/tomorrowland/winter/` at 5 / 330 (1.5%, 7.80). Query and page reports are separate; none of those pages can be assigned to a query from this workbook. The brand query `travel4life` is materially stronger (21 / 102, position 2.67), so the clearest search gap is non-brand discovery and commercial intent.
+
+The export's Mobile row is 67 / 3,886 (1.7% CTR, position 10.53); Desktop is 57 / 2,008 (2.8%, position 16.22). These device aggregates are not landing-page or query segments and do not by themselves identify a mobile-page defect. The workbook omits a query × page cross-tab, indexing/URL Inspection, field Core Web Vitals, organic enquiries and bookings. Do not combine the separately sampled totals or claim a ranking change from these snapshots.
+
+Live page review found two release issues:
+
+- `/tomorrowland/packages/` still displays Thailand listings dated 9–15 December 2026, which have passed. The product generator excludes expired trips during a fresh build; rebuild and deploy the production output so the page and product sitemap reflect current inventory.
+- The Mysteryland guide previously said that 2027 event information was unconfirmed, while the official site now has 2027 pre-registration and ticket information. The local guide now reflects only those dated, official-source facts. A live Mysteryland trip listing shows 28–30 August 2027, while the official ticket page describes a Friday 27 August opening and Saturday/Sunday Weekend Tickets. Confirm the itinerary, dates, and included festival access with the trip owner before promoting that offer; no inventory facts were changed here.
+
+`https://www.travel4life.net/` currently returns 200 with an apex (`https://travel4life.net/`) canonical; the no-trailing-slash product URL redirects to its slash canonical. The www host still returns 200 instead of redirecting, so retain the canonical and configure a host-level 301 at the Vercel deployment if this alias is meant to be consolidated. Query reports alone do not prove this is a source of ranking loss.
+
+The Mysteryland intent map now owns the prominent dates/tickets intent, and public intent maps no longer contain Search Console performance evidence. Reassess the target queries and page rows in Search Console after the updated page and current inventory are deployed and recrawled. Page-one rankings cannot be guaranteed by metadata or code changes.
 
 ## Jim Corbett first-wave guide
 

@@ -1,0 +1,7 @@
+Page,Search intent,Originality signal,Commercial usefulness,Metadata,Structured data,Main risk,Recommendation
+"https://travel4life.net/tomorrowland/packages/",Commercial package comparison,Strong cautious caveats,High,Title/H1/canonical verified,WebPage/BreadcrumbList,No live GSC query/page join,Improve snippet and link to checklist/pricing alternatives
+"https://travel4life.net/tomorrowland/thailand/",Future-edition planning,Repository has edition/status caveats,High,Crawl verified,Repository validator passes,Rising intent without confirmed page attribution,Clarify 2027 ownership and edition status
+"https://travel4life.net/tomorrowland/belgium/",Belgium package planning,Repository guardrails,High,Crawl verified,Repository validator passes,Workbook position 18.91,Improve commercial proof and internal links
+"https://travel4life.net/tomorrowland/winter/",Winter package planning,Repository guardrails,High,Crawl verified,Repository validator passes,Low CTR 1.32%,Test stronger title/snippet and usefulness
+"https://travel4life.net/india-tours/de/",German inbound travel,Localized content,High,Live title/canonical/H1 verified,H1 and localized schema needs full crawl,Localized GSC evidence unavailable,Verify hreflang reciprocity and locale landing intent
+"https://travel4life.net/jim-corbett/",Corbett resort/package discovery,Registry content,Medium,Live HTTP 200,Needs full page crawl,Low GSC confidence,Verify completeness and original destination details

@@ -8,12 +8,13 @@ export interface GalleryImage {
   location?: string;
   trip_title?: string;
   video_url?: string;
+  followPlaceholder?: boolean;
   display_order: number;
   active: boolean;
   created_at: string;
 }
 
-const PUBLIC_TRAVELER_IMAGES: { url: string; name: string; location?: string }[] = [
+const PUBLIC_TRAVELER_IMAGES: { url: string; name: string; location?: string; followPlaceholder?: boolean }[] = [
   { url: '/Ayush.jpeg', name: 'Ayush', location: 'Tomorrowland Thailand 2026' },
   { url: '/Ishan%20&%20Rahul.jpeg', name: 'Ishan & Rahul', location: 'Tomorrowland Thailand 2026' },
   { url: '/Ishpreet Singh.jpeg', name: 'Ishpreet Singh', location: 'Tomorrowland Thailand 2026' },
@@ -21,9 +22,11 @@ const PUBLIC_TRAVELER_IMAGES: { url: string; name: string; location?: string }[]
   { url: '/Sushil Mathew.jpeg', name: 'Sushil Mathew', location: 'Tomorrowland Thailand 2026' },
   { url: '/Vaibhav Rastogi.jpeg', name: 'Vaibhav Rastogi', location: 'Tomorrowland Thailand 2026' },
   { url: '/Vamsi.jpeg', name: 'Vamsi', location: 'Tomorrowland Thailand 2026' },
+  { url: '/ekansh%20saxena.jpg', name: 'Ekansh Saxena', location: 'Festival adventures', followPlaceholder: true },
+  { url: '/pulkit%20chaturvedi.jpg', name: 'Pulkit Chaturvedi', location: 'Festival adventures', followPlaceholder: true },
 ];
 
-const FALLBACK_IMAGES: { url: string; name: string; location?: string }[] = [
+const FALLBACK_IMAGES: { url: string; name: string; location?: string; followPlaceholder?: boolean }[] = [
   ...PUBLIC_TRAVELER_IMAGES,
   { url: '/optimized/winter1.webp', name: 'Dr. Ankit Yadav', location: 'Tomorrowland Winter 2026' },
   { url: '/winter.jpeg', name: 'Vumi Bahl', location: 'Tomorrowland Winter 2026' },
@@ -84,6 +87,7 @@ export function useGallery() {
             image_url: image.url,
             client_name: image.name,
             location: image.location,
+            followPlaceholder: image.followPlaceholder,
             display_order: data.length + index,
             active: true,
             created_at: new Date().toISOString(),
@@ -95,6 +99,7 @@ export function useGallery() {
           image_url: img.url,
           client_name: img.name,
           location: img.location,
+          followPlaceholder: img.followPlaceholder,
           trip_title: undefined,
           display_order: index,
           active: true,
@@ -111,6 +116,7 @@ export function useGallery() {
         image_url: img.url,
         client_name: img.name,
         location: img.location,
+        followPlaceholder: img.followPlaceholder,
         trip_title: undefined,
         display_order: index,
         active: true,

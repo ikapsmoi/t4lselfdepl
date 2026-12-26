@@ -55,17 +55,30 @@ function ReelCard({ image, index }: { image: GalleryImage; index: number }) {
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" aria-hidden="true" />
-      {instagramProfile && image.client_name && (
-        <a
-          href={instagramProfile}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Follow ${image.client_name} on Instagram`}
-          className="absolute right-3 top-3 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/70 bg-white/95 px-3 text-xs font-semibold text-gray-900 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-        >
-          <Instagram className="h-3.5 w-3.5 text-pink-600" aria-hidden="true" />
-          Follow
-        </a>
+      {image.client_name && (instagramProfile || image.followPlaceholder) && (
+        instagramProfile ? (
+          <a
+            href={instagramProfile}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Follow ${image.client_name} on Instagram`}
+            className="absolute right-3 top-3 z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/70 bg-white/95 px-3 text-xs font-semibold text-gray-900 shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+          >
+            <Instagram className="h-3.5 w-3.5 text-pink-600" aria-hidden="true" />
+            Follow
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            aria-label={`Follow ${image.client_name} on Instagram (profile link coming soon)`}
+            title="Instagram profile link coming soon"
+            className="absolute right-3 top-3 z-10 inline-flex min-h-9 cursor-not-allowed items-center gap-1.5 rounded-full border border-white/70 bg-white/95 px-3 text-xs font-semibold text-gray-900 opacity-80 shadow-sm"
+          >
+            <Instagram className="h-3.5 w-3.5 text-pink-600" aria-hidden="true" />
+            Follow
+          </button>
+        )
       )}
       <div className="absolute inset-x-0 bottom-0 p-4 text-white">
         <p className="flex items-center gap-1.5 text-xs text-white/80">

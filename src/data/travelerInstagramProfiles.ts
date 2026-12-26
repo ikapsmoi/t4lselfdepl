@@ -1,6 +1,6 @@
 // Use lowercase displayed names as keys; add each public Instagram profile URL in the empty values.
 const PROFILES_BY_TRAVELER: Record<string, string> = {
-  ayush: '',
+  ayush: 'https://www.instagram.com/ravingrevolution1212/',
   'ishan & rahul': 'https://www.instagram.com/itssrahulg/',
   'ishpreet singh': 'https://www.instagram.com/ishpreet9136/',
   'ria vamsi': '',
@@ -28,6 +28,8 @@ const PROFILES_BY_TRAVELER: Record<string, string> = {
   pedro: '',
   kumud: '',
   monica: '',
+  'ekansh saxena': 'https://www.instagram.com/ekansh.255/',
+  'pulkit chaturvedi': 'https://www.instagram.com/deycalmesuperman/',
   mayur: 'https://www.instagram.com/mayur_r_khemchandani/',
   kushal: 'https://www.instagram.com/kushal_patelll/',
   muskan: '',

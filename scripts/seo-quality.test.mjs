@@ -59,6 +59,31 @@ test('only future, coherent, complete products pass the indexability gate', () =
   assert.equal(getProductQuality({ ...trip, images: ['javascript:alert(1)'] }, referenceDate).checks.image, false);
 });
 
+test('Mysteryland guide reflects current official 2027 information', async () => {
+  const html = await readFile(new URL('../public/mysteryland/2027/index.html', import.meta.url), 'utf8');
+
+  assert.match(html, /<title>Mysteryland 2027: Dates, Tickets &amp; India Travel \| Travel4life<\/title>/);
+  assert.match(html, /dateModified": "2026-12-23"/);
+  assert.match(html, /2027 pre-registration page/);
+  assert.match(html, /https:\/\/www\.mysteryland\.nl\/tickets/);
+  assert.match(html, /Friday opening show on 27 August/);
+  assert.doesNotMatch(html, /does not confirm a 2027 event schedule/i);
+});
+
+test('public search intent maps do not expose Search Console exports or performance findings', async () => {
+  const paths = [
+    '../public/tomorrowland/search-intent-map.json',
+    '../public/mysteryland/search-intent-map.json',
+    '../public/europe/search-intent-map.json',
+  ];
+
+  for (const path of paths) {
+    const intentMap = JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+    assert.equal('searchConsoleExport' in intentMap, false);
+    assert.equal('finding' in (intentMap.evidence || {}), false);
+  }
+});
+
 test('Europe commercial pages require matching future inventory', () => {
   assert.equal(isIndexableEuropePage('/europe/switzerland/', [trip]), false);
   assert.equal(isIndexableEuropePage('/europe/', [trip]), true);
@@ -231,7 +256,7 @@ test('shared contact configuration creates contextual, clickable contact actions
 
   const mysterylandContext = getTravel4LifeContactContextFromLocation(
     '/mysteryland/2027/',
-    'Mysteryland 2027 Packages from India | Travel4life',
+    'Mysteryland 2027 Dates, Tickets & India Travel | Travel4life',
   );
   assert.equal(mysterylandContext.pageType, 'festival');
   assert.equal(mysterylandContext.destination, 'Mysteryland 2027');
